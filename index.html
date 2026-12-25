@@ -22,7 +22,7 @@ p { max-width: 60ch; color: var(--soft); text-wrap: pretty; }
 section { padding: clamp(40px, 5vw, 68px) max(5vw, 18px); }
 .in { max-width: 1200px; margin-inline: auto; }
 
-.hero { position: relative; padding: 0; min-height: min(80vh, 760px); display: grid; align-items: end; background: url(hero.jpg) 38% 30% / cover; }
+.hero { position: relative; padding: 0; min-height: min(80vh, 760px); display: grid; align-items: end; background: url(hero.jpg) 50% 30% / cover; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 3%, rgb(11 15 20 / .72) 28%, transparent 54%); }
 .hero .in { position: relative; width: 100%; padding: 0 max(5vw, 18px) clamp(36px, 5vw, 64px); max-width: calc(1200px + 10vw); }
 h1 { font-size: clamp(50px, 8.4vw, 104px); font-weight: 800; }
@@ -41,7 +41,7 @@ h1 { font-size: clamp(50px, 8.4vw, 104px); font-weight: 800; }
 .steps ol { list-style: none; padding: 0; margin-top: clamp(28px, 4vw, 52px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 44px); }
 .steps li { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 18px; }
 .steps h3 { margin-bottom: 6px; }
-.shot { border-radius: 14px; box-shadow: 0 0 0 1px #3a4550, 0 24px 60px rgb(0 0 0 / .4); overflow: hidden; }
+.shot { display: block; border-radius: 14px; box-shadow: 0 0 0 1px #3a4550, 0 24px 60px rgb(0 0 0 / .4); overflow: hidden; }
 
 .wide { padding: 0; position: relative; }
 .wide img { height: clamp(320px, 38vw, 540px); object-fit: cover; object-position: 45% 40%; }
@@ -61,10 +61,11 @@ footer a { color: inherit; }
 footer p { max-width: none; color: #93a0ad; }
 @media (max-width: 760px) {
   .about, .two, .steps ol { grid-template-columns: 1fr; }
-  .hero { min-height: 78vh; background-position: 30% 0; background-size: auto 62vh; background-repeat: no-repeat; background-color: var(--bg); }
-  .hero::before { background: linear-gradient(to top, var(--bg) 38%, transparent 66%); }
-  .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--at, 50% 50%); }
   .read { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 560px) {
+  .hero { min-height: calc(130vw + 130px); background: var(--bg) url(hero-phone.jpg) top / 100% auto no-repeat; }
+  .hero::before { background: linear-gradient(to top, var(--bg) 230px, transparent 330px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .go { display: none; } }
@@ -93,13 +94,13 @@ footer p { max-width: none; color: #93a0ad; }
   <h2>איך עובדים איתו</h2>
   <ol>
     <li><div><h3>מניחים מכשירים</h3><p>בוחרים צוות רגלי, רכב, מפקדה, ממסר או רחפן ולוחצים על המפה. הקישורים נוצרים לבד. כאן שני המכשירים נשארו מסומנים באדום: אין ביניהם קשר.</p></div>
-      <div class="shot" style="--at:72% 50%"><img src="place.jpg" alt="מסך המערכת: רכב וצוות רגלי משני צידי מצדה, בלי קשר ביניהם"></div></li>
+      <picture class="shot"><source media="(max-width: 560px)" srcset="place-phone.jpg"><img src="place.jpg" alt="מסך המערכת: רכב וצוות רגלי משני צידי מצדה, בלי קשר ביניהם"></picture></li>
     <li><div><h3>מבינים למה אין קשר</h3><p>חתך הגובה מראה את הקרקע בין שני המכשירים מהצד. הקו האדום הוא הדרך הישרה בין האנטנות, והוא עובר דרך ההר.</p></div>
-      <div class="shot" style="--at:22% 50%"><img src="profile.jpg" alt="חתך גובה: ההר חוסם את הקו בין שתי האנטנות"></div></li>
+      <picture class="shot"><source media="(max-width: 560px)" srcset="profile-phone.jpg"><img src="profile.jpg" alt="חתך גובה: ההר חוסם את הקו בין שתי האנטנות"></picture></li>
     <li><div><h3>מקבלים הצעה לפתרון</h3><p>המערכת מחפשת לבד מה יעזור, למשל ממסר: מכשיר במקום גבוה שמעביר את השידור הלאה. לפני שמחליטים רואים לפני ואחרי. המספר על הקו הוא הסיכוי שהקישור יחזיק, לפי החישוב.</p></div>
-      <div class="shot" style="--at:0 50%"><img src="suggest.jpg" alt="טבלת השוואה: לפני, 0 מתוך 2 מכשירים בקשר. אחרי, 3 מתוך 3"></div></li>
+      <picture class="shot"><source media="(max-width: 560px)" srcset="suggest-phone.jpg"><img src="suggest.jpg" alt="טבלת השוואה: לפני, 0 מתוך 2 מכשירים בקשר. אחרי, 3 מתוך 3"></picture></li>
     <li><div><h3>בודקים עד לאן האות מגיע</h3><p>מפת הכיסוי צובעת בכחול את האזורים שבהם יהיה קשר, ובפסים את האזורים שבהם הוא גבולי.</p></div>
-      <div class="shot" style="--at:45% 50%"><img src="cover.jpg" alt="מפת כיסוי סביב מצדה וים המלח"></div></li>
+      <picture class="shot"><source media="(max-width: 560px)" srcset="cover-phone.jpg"><img src="cover.jpg" alt="מפת כיסוי סביב מצדה וים המלח"></picture></li>
   </ol>
 </div></section>
 
