@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מתכנן קשר</title>
+<meta name="description" content="מניחים מכשירי קשר על מפה, ורואים מראש מי יצליח לדבר עם מי.">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="מתכנן קשר">
+<meta property="og:description" content="מניחים מכשירי קשר על מפה, ורואים מראש מי יצליח לדבר עם מי.">
+<meta property="og:url" content="https://adamshmaynok.github.io/radio-planner/"><meta property="og:image" content="https://adamshmaynok.github.io/radio-planner/poster.jpg"><meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: Rubik; src: url(rubik.ttf) format("truetype"); font-weight: 300 900; }
+:root { color-scheme: dark; --bg: #0b0f14; --up: #141a21; --ink: #f2f5f8; --soft: #b4bec9; --line: #2a333d; --ok: #4fd886; --mid: #ffb648; --no: #ff8a84; --blue: #8bb8ff; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Rubik, "Segoe UI", Arial, sans-serif; overflow-x: clip; }
+img, video { display: block; width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; }
+h3 { font-size: clamp(22px, 2.3vw, 28px); font-weight: 700; }
+p { max-width: 60ch; color: var(--soft); text-wrap: pretty; }
+section { padding: clamp(40px, 5vw, 68px) max(5vw, 18px); }
+.in { max-width: 1200px; margin-inline: auto; }
+
+.hero { position: relative; padding: 0; min-height: min(80vh, 760px); display: grid; align-items: end; background: url(hero.jpg) 38% 30% / cover; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 3%, rgb(11 15 20 / .72) 28%, transparent 54%); }
+.hero .in { position: relative; width: 100%; padding: 0 max(5vw, 18px) clamp(36px, 5vw, 64px); max-width: calc(1200px + 10vw); }
+h1 { font-size: clamp(50px, 8.4vw, 104px); font-weight: 800; }
+.hero p { font-size: clamp(19px, 2.1vw, 25px); line-height: 1.45; color: var(--ink); max-width: 60ch; text-wrap: balance; margin: 10px 0 22px; }
+.go { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--ok); color: #06210f; font-weight: 600; text-decoration: none; }
+.go:hover { background: #6fe49d; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(28px, 5vw, 72px); align-items: start; }
+.about p { font-size: 19px; }
+.film { padding-top: 0; }
+.film video { border-radius: 18px; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px var(--line); }
+.film p { margin-top: 12px; font-size: 15px; }
+
+.steps { background: var(--up); }
+.steps ol { list-style: none; padding: 0; margin-top: clamp(28px, 4vw, 52px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 44px); }
+.steps li { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 18px; }
+.steps h3 { margin-bottom: 6px; }
+.shot { border-radius: 14px; box-shadow: 0 0 0 1px #3a4550, 0 24px 60px rgb(0 0 0 / .4); overflow: hidden; }
+
+.wide { padding: 0; position: relative; }
+.wide img { height: clamp(320px, 38vw, 540px); object-fit: cover; object-position: 45% 40%; }
+.wide .in { padding: 26px max(5vw, 18px) 0; max-width: calc(1200px + 10vw); }
+.wide p { margin-top: 10px; }
+
+.read { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(18px, 3vw, 44px); margin-top: 30px; }
+.read div { border-top: 5px solid var(--c); padding-top: 14px; }
+.read .mid { border-top-style: dashed; } .read .no { border-top-style: dotted; }
+.read b { display: block; font-size: 24px; color: var(--c); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 80px); }
+.two ul { padding: 0; list-style: none; margin-top: 18px; }
+.two li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--soft); }
+.two li b { color: var(--ink); font-weight: 600; }
+footer { padding: 26px max(5vw, 18px) 40px; border-top: 1px solid var(--line); font-size: 13.5px; }
+footer a { color: inherit; }
+footer p { max-width: none; color: #93a0ad; }
+@media (max-width: 760px) {
+  .about, .two, .steps ol { grid-template-columns: 1fr; }
+  .hero { min-height: 78vh; background-position: 30% 0; background-size: auto 62vh; background-repeat: no-repeat; background-color: var(--bg); }
+  .hero::before { background: linear-gradient(to top, var(--bg) 38%, transparent 66%); }
+  .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--at, 50% 50%); }
+  .read { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .go { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <h1>מתכנן קשר</h1>
+  <p>מניחים מכשירי קשר על מפה, ורואים מראש מי יצליח לדבר עם מי.</p>
+  <a class="go" href="#film">לצפייה בסרטון, 47 שניות</a>
+</div></header>
+
+<main>
+<section><div class="in about">
+  <h2>הר אחד באמצע מספיק כדי שלא יהיה קשר</h2>
+  <div><p>צוותים בשטח מדברים ביניהם במכשירי קשר. גבעה, בניין או מרחק גדול מדי חוסמים את האות, ובדרך כלל מגלים את זה רק כשכבר נמצאים שם.</p>
+  <p style="margin-top:14px">מתכנן קשר בודק את זה מראש, על המחשב. הוא מכיר את פני השטח של ישראל, מחשב את הדרך בין כל שני מכשירים, ומציע מה לשנות כשאין קשר.</p></div>
+</div></section>
+
+<section class="film" id="film"><div class="in">
+  <video id="v" controls playsinline preload="metadata" poster="poster.jpg" aria-label="סרטון על מתכנן קשר"></video>
+  <p id="note">יש מוזיקה, כדאי להפעיל קול. כל המסכים בסרטון צולמו מהמערכת עצמה, על תוכניות לדוגמה.</p>
+</div></section>
+
+<section class="steps"><div class="in">
+  <h2>איך עובדים איתו</h2>
+  <ol>
+    <li><div><h3>מניחים מכשירים</h3><p>בוחרים צוות רגלי, רכב, מפקדה, ממסר או רחפן ולוחצים על המפה. הקישורים נוצרים לבד. כאן שני המכשירים נשארו מסומנים באדום: אין ביניהם קשר.</p></div>
+      <div class="shot" style="--at:72% 50%"><img src="place.jpg" alt="מסך המערכת: רכב וצוות רגלי משני צידי מצדה, בלי קשר ביניהם"></div></li>
+    <li><div><h3>מבינים למה אין קשר</h3><p>חתך הגובה מראה את הקרקע בין שני המכשירים מהצד. הקו האדום הוא הדרך הישרה בין האנטנות, והוא עובר דרך ההר.</p></div>
+      <div class="shot" style="--at:22% 50%"><img src="profile.jpg" alt="חתך גובה: ההר חוסם את הקו בין שתי האנטנות"></div></li>
+    <li><div><h3>מקבלים הצעה לפתרון</h3><p>המערכת מחפשת לבד מה יעזור, למשל ממסר: מכשיר במקום גבוה שמעביר את השידור הלאה. לפני שמחליטים רואים לפני ואחרי. המספר על הקו הוא הסיכוי שהקישור יחזיק, לפי החישוב.</p></div>
+      <div class="shot" style="--at:0 50%"><img src="suggest.jpg" alt="טבלת השוואה: לפני, 0 מתוך 2 מכשירים בקשר. אחרי, 3 מתוך 3"></div></li>
+    <li><div><h3>בודקים עד לאן האות מגיע</h3><p>מפת הכיסוי צובעת בכחול את האזורים שבהם יהיה קשר, ובפסים את האזורים שבהם הוא גבולי.</p></div>
+      <div class="shot" style="--at:45% 50%"><img src="cover.jpg" alt="מפת כיסוי סביב מצדה וים המלח"></div></li>
+  </ol>
+</div></section>
+
+<section class="wide"><img src="city.jpg" alt="תל אביב בתלת מימד, עם רחפן שמקשר בין מפקדה, צוות ורכב">
+  <div class="in"><h2>בתל אביב, גם הבניינים בחשבון</h2>
+  <p>כ־45,700 בניינים בתל אביב-יפו, כל אחד בגובה שלו, נכנסים לחישוב. כאן רחפן בגובה 100 מטר מקשר בין מפקדה, צוות ורכב.</p></div>
+</section>
+
+<section><div class="in">
+  <h2>איך קוראים את הצבעים</h2>
+  <div class="read">
+    <div style="--c:var(--ok)"><b>אמין</b><p>סיכוי של 90% ומעלה שהקישור יחזיק.</p></div>
+    <div class="mid" style="--c:var(--mid)"><b>גבולי</b><p>בין 50% ל־90%. עלול ליפול, וכדאי לבדוק בשטח.</p></div>
+    <div class="no" style="--c:var(--no)"><b>אין קשר</b><p>פחות מ־50%. צריך להזיז מכשיר או להוסיף ממסר.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in two">
+  <div><h2>מה עוד יש בו</h2><ul>
+    <li><b>תלת מימד</b> של ההרים, הגבעות והבניינים</li>
+    <li><b>בדיקת נפילה:</b> מי יאבד קשר אם מכשיר אחד ייפול</li>
+    <li><b>דוח מסודר</b> להדפסה או לשמירה כ־PDF</li>
+    <li><b>בלי אינטרנט:</b> המפה, הנתונים והתוכניות נשמרים על המחשב</li>
+    <li><b>עברית ואנגלית,</b> מראה בהיר ומראה כהה</li>
+  </ul></div>
+  <div><h2>מה חשוב לדעת</h2><ul>
+    <li><b>זו הערכה, לא הבטחה.</b> החישוב מבוסס על תקנים בינלאומיים ועל נתוני גובה, ולא על מדידות בשטח.</li>
+    <li><b>מחוץ לתל אביב-יפו</b> גובה הבניינים משוער, ולכן התוצאה בערים גסה יותר.</li>
+    <li><b>הפרעות וחסימות מכוונות</b> לא נכללות בחישוב.</li>
+    <li><b>המערכת עצמה עדיין לא באינטרנט.</b> היא רצה על מחשב אחד, והעמוד הזה רק מציג אותה.</li>
+  </ul></div>
+</div></section>
+</main>
+<footer><div class="in"><p>נתוני מפה: <a href="https://www.openstreetmap.org/copyright"><bdi dir="ltr">© OpenStreetMap contributors (ODbL)</bdi></a>, <bdi dir="ltr">Copernicus</bdi>, <bdi dir="ltr">ESA WorldCover</bdi>, <bdi dir="ltr">DLR</bdi>, עיריית תל אביב-יפו. גופן: <bdi dir="ltr">Rubik (SIL OFL)</bdi>.</p></div></footer>
+
+<script>
+{
+  const film = document.getElementById("v");
+  film.addEventListener("error", async () => {
+    try { film.src = URL.createObjectURL(new Blob([await (await fetch("film.mp4")).arrayBuffer()], { type: "video/mp4" })); }
+    catch { document.getElementById("note").textContent = "הסרטון לא נטען. כדאי לרענן את העמוד."; }
+  }, { once: true });
+  film.src = "film.mp4";
+}
+</script>
+</body></html>
