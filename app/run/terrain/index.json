@@ -1,0 +1,15 @@
+{
+ "south": 29.25,
+ "north": 33.5,
+ "west": 34.0,
+ "east": 36.0,
+ "tileNodes": 900,
+ "nodesPerDegree": 3600,
+ "attribution": [
+  "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+  "© ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0)",
+  "Building heights: WSF® 3D © DLR (CC BY 4.0), resampled. Esch et al. 2022, doi.org/10.1016/j.rse.2021.112877",
+  "Buildings of Tel Aviv-Yafo: Tel Aviv-Yafo Municipality GIS and open data, converted to a grid."
+ ]
+}
