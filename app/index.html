@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab13</title>
+<link rel="canonical" href="/lab13/">
+<noscript><meta http-equiv="refresh" content="0;url=/lab13/"></noscript>
+<script type="module">
+// The app that was opened here is no longer needed on this device. Plans are kept: they belong to the whole host.
+try {
+  await caches.delete("radio-planner-app");
+  for (const r of await navigator.serviceWorker.getRegistrations()) if (new URL(r.scope).pathname.startsWith("/radio-planner/")) await r.unregister();
+} catch {}
+location.replace("/lab13/");
+</script>
+<p>This page has moved to <a href="/lab13/">Lab13</a>.</p>
+</html>
